@@ -1,7 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
+import maplibreglWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { AreaData, BuildingItem, CustomParkingSpot, DriverNote, MapLayerMode, PoiItem } from '../types/map';
 import { makeNoteKey } from '../services/notesService';
+
+maplibregl.setWorkerUrl(maplibreglWorkerUrl);
 
 export interface MapBounds {
   south: number;
