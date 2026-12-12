@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel
+.env
+.env.local
+.env.*.local
+*.xlsx
+*.xls
+*.tsbuildinfo
+.DS_Store

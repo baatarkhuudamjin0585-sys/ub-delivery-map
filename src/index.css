@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0b0f17;
+    color: #f1f5f9;
+  }
+}
+
+/* Custom MapLibre dark overrides */
+.maplibregl-map {
+  background: #0b0f17 !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(11, 15, 23, 0.75) !important;
+  color: #64748b !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(4px);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #94a3b8 !important;
+}
+
+.maplibregl-ctrl-group {
+  background: rgba(17, 24, 39, 0.9) !important;
+  border: 1px solid rgba(51, 65, 85, 0.8) !important;
+}
+
+.maplibregl-ctrl-group button {
+  filter: invert(1) brightness(0.9);
+}
+
+/* Building number badge on map */
+.ub-bldg-marker {
+  background: transparent;
+  border: none;
+}
+
+.ub-bldg-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: rgba(17, 24, 39, 0.94);
+  border: 1.5px solid #f59e0b;
+  color: #fef3c7;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(245, 158, 11, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.ub-bldg-pill:hover,
+.ub-bldg-pill.selected {
+  background: #f59e0b;
+  color: #0b0f17;
+  transform: scale(1.15);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.65);
+  z-index: 999 !important;
+}
+
+.ub-bldg-pill.has-note {
+  border-color: #38bdf8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.ub-bldg-pill.has-note::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  margin-left: 4px;
+}
+
+/* Entrance, Gate, Parking markers */
+.ub-poi-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.ub-poi-gate {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.ub-poi-parking {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.ub-poi-entrance {
+  background: #38bdf8;
+  color: #0b0f17;
+}
+
+/* Custom scrollbar for dark lists */
+.dark-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.dark-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
